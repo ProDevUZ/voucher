@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MERCHANT
+  STAFF
+}
+
+enum VoucherStatus {
+  ACTIVE
+  USED
+}
+
+model Merchant {
+  id                  String    @id @default(cuid())
+  name                String
+  phone               String    @unique
+  subscriptionEndsAt  DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  users               User[]
+  vouchers            Voucher[]
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  phone        String    @unique
+  passwordHash String
+  role         Role
+  merchantId   String?
+  merchant     Merchant? @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  createdVouchers Voucher[] @relation("VoucherCreator")
+  redeemedVouchers Voucher[] @relation("VoucherRedeemer")
+
+  @@index([merchantId, role])
+}
+
+model Voucher {
+  id           String        @id @default(cuid())
+  code         String        @unique
+  amount       Decimal       @db.Decimal(10, 2)
+  status       VoucherStatus @default(ACTIVE)
+  expiresAt    DateTime
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  redeemedAt   DateTime?
+  merchantId   String
+  merchant     Merchant      @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  createdById  String
+  createdBy    User          @relation("VoucherCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  redeemedById String?
+  redeemedBy   User?         @relation("VoucherRedeemer", fields: [redeemedById], references: [id], onDelete: SetNull)
+
+  @@index([merchantId, status, expiresAt])
+}

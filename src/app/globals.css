@@ -1,0 +1,511 @@
+:root {
+  --bg: #f4efe6;
+  --bg-strong: #fbf8f3;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: #ffffff;
+  --surface-dark: #12352c;
+  --text: #17211d;
+  --text-soft: #516159;
+  --line: rgba(23, 33, 29, 0.1);
+  --accent: #156f5c;
+  --accent-strong: #0f5b4b;
+  --accent-soft: rgba(21, 111, 92, 0.12);
+  --danger: #ad4d3a;
+  --danger-soft: rgba(173, 77, 58, 0.12);
+  --success-soft: rgba(21, 111, 92, 0.16);
+  --shadow: 0 20px 60px rgba(18, 53, 44, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI Variable", Aptos, "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(21, 111, 92, 0.2), transparent 30%),
+    radial-gradient(circle at right, rgba(244, 168, 79, 0.22), transparent 25%),
+    linear-gradient(180deg, #f7f4ee 0%, #f1eadf 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.auth-page,
+.page-stack {
+  min-height: 100vh;
+}
+
+.auth-page {
+  display: grid;
+  align-items: center;
+  padding: 24px;
+}
+
+.auth-shell {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+
+.hero-panel,
+.card,
+.sidebar {
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow);
+}
+
+.hero-panel,
+.card {
+  border-radius: 28px;
+  padding: 28px;
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 520px;
+}
+
+.hero-panel h1,
+.brand-card h1,
+.card h1,
+.card h2,
+.page-header h1 {
+  font-family: Bahnschrift, "Arial Narrow", "Segoe UI Variable", sans-serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.hero-panel h1 {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 0.96;
+  max-width: 10ch;
+}
+
+.hero-panel p,
+.muted,
+.metric-copy p,
+.info-row p,
+.empty-state p,
+.table-note {
+  color: var(--text-soft);
+}
+
+.eyebrow,
+.brand-mark {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.77rem;
+  color: var(--accent);
+}
+
+.stack-sm,
+.stack-md,
+.stack-lg,
+.stack-xl {
+  display: grid;
+}
+
+.stack-sm {
+  gap: 10px;
+}
+
+.stack-md {
+  gap: 16px;
+}
+
+.stack-lg {
+  gap: 20px;
+}
+
+.stack-xl {
+  gap: 28px;
+}
+
+.auth-card {
+  align-self: center;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field input,
+.inline-form input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  min-height: 52px;
+  padding: 0 16px;
+  color: var(--text);
+}
+
+.field input:focus,
+.inline-form input:focus {
+  outline: 2px solid rgba(21, 111, 92, 0.18);
+  border-color: rgba(21, 111, 92, 0.35);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  transition: transform 120ms ease, opacity 120ms ease, background 120ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: white;
+}
+
+.button-secondary {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.button-ghost {
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.button-block {
+  width: 100%;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 12px 14px;
+  border-radius: 16px;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 28px;
+  padding: 20px;
+}
+
+.brand-card {
+  padding: 8px 4px;
+}
+
+.brand-card h1 {
+  font-size: 2rem;
+}
+
+.nav {
+  display: grid;
+  gap: 10px;
+}
+
+.nav-link {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+
+.nav-link:hover {
+  border-color: rgba(21, 111, 92, 0.2);
+}
+
+.pill,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.pill {
+  margin-left: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.badge-success {
+  background: var(--success-soft);
+  color: var(--accent-strong);
+}
+
+.badge-muted {
+  background: rgba(23, 33, 29, 0.08);
+  color: var(--text-soft);
+}
+
+.badge-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.content {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.page-header h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.stat-grid,
+.card-grid,
+.merchant-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.merchant-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metric-card {
+  padding: 22px;
+}
+
+.metric-value {
+  font-family: Bahnschrift, "Arial Narrow", "Segoe UI Variable", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0;
+}
+
+.row-spread,
+.info-row,
+.inline-form,
+.table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.info-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.inline-form {
+  align-items: stretch;
+}
+
+.inline-form input {
+  flex: 1;
+}
+
+.voucher-list,
+.merchant-list {
+  display: grid;
+  gap: 14px;
+}
+
+.voucher-card,
+.merchant-card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.voucher-card img {
+  width: 132px;
+  height: 132px;
+  border-radius: 18px;
+  background: white;
+  padding: 10px;
+}
+
+.code {
+  font-family: Bahnschrift, "Arial Narrow", "Segoe UI Variable", sans-serif;
+  font-size: 1.28rem;
+}
+
+.muted-value {
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.segmented {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.segment {
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.segment-active {
+  background: var(--surface-dark);
+  color: white;
+  border-color: transparent;
+}
+
+.notice {
+  border-radius: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+}
+
+.notice-warning {
+  background: rgba(244, 168, 79, 0.16);
+}
+
+.notice-success {
+  background: var(--success-soft);
+}
+
+.notice-danger {
+  background: var(--danger-soft);
+}
+
+.scanner-shell {
+  overflow: hidden;
+  border-radius: 24px;
+  background: #081b16;
+}
+
+.scanner-shell video {
+  width: 100%;
+  min-height: 280px;
+  object-fit: cover;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 980px) {
+  .auth-shell,
+  .shell,
+  .stat-grid,
+  .card-grid,
+  .merchant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-page,
+  .shell {
+    padding: 14px;
+  }
+
+  .hero-panel,
+  .card,
+  .sidebar {
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .page-header,
+  .row-spread,
+  .table-row,
+  .inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .voucher-card img {
+    width: 100%;
+    height: auto;
+    max-width: 180px;
+  }
+}

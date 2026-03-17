@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: voucher-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: voucher_saas
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d voucher_saas"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    image: voucher-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voucher-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/voucher_saas?schema=public
+      SESSION_SECRET: voucher-saas-docker-secret
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    command: ["sh", "./docker/entrypoint.sh"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/login >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  seed:
+    image: voucher-app:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/voucher_saas?schema=public
+      SESSION_SECRET: voucher-saas-docker-secret
+      NODE_ENV: production
+    profiles: ["seed"]
+    command: ["npm", "run", "db:seed"]
+
+volumes:
+  postgres_data:
